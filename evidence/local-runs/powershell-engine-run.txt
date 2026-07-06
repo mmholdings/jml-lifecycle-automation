@@ -1,0 +1,26 @@
+# Captured 2026-07-06T04:00:23Z - PowerShell engine, offline mode (mock directory)
+$ python3 tools/build_mock_state.py
+mock state: 250 entra users, 14 entra groups, 250 okta users, 21 okta groups -> mock_directory_state.json
+
+$ pwsh ./src/powershell/Invoke-JmlEngine.ps1 -Feed ./data/hr_feed_day1.csv -Offline
+
+=== JML run 20260706T040023Z-083972 [DRY-RUN (no changes made)] ===
+  joiners: 6  movers: 5  leavers: 4  no-op: 241  errors: 0
+  audit log: logs/jml-run-20260706T040023Z-083972.jsonl
+  notifications: out/20260706T040023Z-083972/notifications/
+  evidence: out/20260706T040023Z-083972/evidence/
+
+$ pwsh ./src/powershell/Invoke-JmlEngine.ps1 -Feed ./data/hr_feed_day1.csv -Offline -Apply
+
+=== JML run 20260706T040024Z-0d1148 [APPLY] ===
+  joiners: 6  movers: 5  leavers: 4  no-op: 241  errors: 0
+  audit log: logs/jml-run-20260706T040024Z-0d1148.jsonl
+  notifications: out/20260706T040024Z-0d1148/notifications/
+  evidence: out/20260706T040024Z-0d1148/evidence/
+
+# rerun proves idempotency - engine converges, takes no duplicate action:
+$ pwsh ./src/powershell/Invoke-JmlEngine.ps1 -Feed ./data/hr_feed_day1.csv -Offline -Apply
+
+=== JML run 20260706T040025Z-95fea6 [APPLY] ===
+  joiners: 0  movers: 0  leavers: 0  no-op: 256  errors: 0
+  audit log: logs/jml-run-20260706T040025Z-95fea6.jsonl

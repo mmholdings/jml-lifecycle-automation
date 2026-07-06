@@ -1,0 +1,14 @@
+# Captured 2026-07-06T04:06:56Z - JWT client assertion self-test (throwaway openssl cert)
+$ openssl req -x509 -newkey rsa:2048 -keyout /tmp/t.key -out /tmp/t.crt -days 30 -nodes -subj "/CN=jml-test"
+$ openssl pkcs12 -export -out /tmp/t.pfx -inkey /tmp/t.key -in /tmp/t.crt -password pass:testpw123
+$ pwsh ./tools/Test-ClientAssertion.ps1 -PfxPath /tmp/t.pfx -PfxPassword testpw123 -CerPath /tmp/t.crt
+Assertion self-test against /tmp/t.pfx
+  [PASS] three JWT segments
+  [PASS] alg is RS256
+  [PASS] x5t matches cert SHA-1 DER thumbprint (base64url)
+  [PASS] aud targets tenant token endpoint
+  [PASS] iss = sub = client id
+  [PASS] jti present
+  [PASS] validity window sane (nbf<=now<exp<=now+11m)
+  [PASS] RS256 signature verifies against public cert
+ALL CHECKS PASSED

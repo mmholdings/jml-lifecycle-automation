@@ -1,0 +1,31 @@
+# --- Secrets and tenant-specific config (never commit) ---
+config.json
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+certs/
+.env
+.env.*
+
+# --- Runtime output (regenerated every run) ---
+logs/
+out/
+!out/.gitkeep
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Evidence hygiene reminder ---
+# Screenshots go in /evidence AFTER redacting tenant GUIDs, org URLs,
+# and any real UPNs. See evidence/CAPTURE-CHECKLIST.md before committing.

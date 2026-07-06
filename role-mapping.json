@@ -1,0 +1,185 @@
+{
+  "_comment": "RBAC role mapping for Bayline Logistics (synthetic lab org). This file is the single source of truth for birthright access. Both the PowerShell and Python engines consume it. Governance process for changes is documented in docs/ROLE-MAPPING-GOVERNANCE.md.",
+  "version": "2026.07.01",
+  "owner": "IAM Engineering",
+  "approvers": ["Information Security Manager", "Department VP (for their own department's entries)"],
+  "review_cycle": "quarterly, aligned to access certification campaigns",
+  "managed_scopes": {
+    "_comment": "The engine only ever adds/removes groups matching these prefixes. Anything else a user belongs to is out of scope - JML must never touch manually curated or security-team-owned groups.",
+    "entra_group_prefix": "SG-",
+    "okta_group_prefixes": ["APP-", "BL-"]
+  },
+  "defaults": {
+    "_comment": "Every active identity gets these. Keep this list brutally short - defaults are the hardest access to ever claw back.",
+    "entra_groups": ["SG-AllStaff"],
+    "okta_groups": ["BL-Everyone"],
+    "licenses": ["SPE_E3"]
+  },
+  "departments": {
+    "Finance": {
+      "entra_groups": ["SG-Finance"],
+      "okta_groups": ["APP-NetSuite-Users", "APP-Tableau-Viewers"],
+      "licenses": []
+    },
+    "Human Resources": {
+      "entra_groups": ["SG-HR"],
+      "okta_groups": ["APP-ADP-HRView", "APP-DocuSign-Senders"],
+      "licenses": []
+    },
+    "Information Technology": {
+      "entra_groups": ["SG-IT", "SG-VPN-Users"],
+      "okta_groups": ["APP-Jira-Users"],
+      "licenses": []
+    },
+    "Engineering": {
+      "entra_groups": ["SG-Engineering"],
+      "okta_groups": ["APP-Jira-Users", "APP-GitHub-Devs"],
+      "licenses": []
+    },
+    "Sales": {
+      "entra_groups": ["SG-Sales"],
+      "okta_groups": ["APP-Salesforce-Users", "APP-Tableau-Viewers"],
+      "licenses": []
+    },
+    "Marketing": {
+      "entra_groups": ["SG-Marketing"],
+      "okta_groups": ["APP-Salesforce-Users", "APP-Tableau-Viewers"],
+      "licenses": []
+    },
+    "Operations": {
+      "entra_groups": ["SG-Operations"],
+      "okta_groups": ["APP-WMS-Operators", "APP-TMS-Dispatch"],
+      "licenses": []
+    },
+    "Customer Support": {
+      "entra_groups": ["SG-CustSupport"],
+      "okta_groups": ["APP-Salesforce-Users", "APP-ServiceNow-Users"],
+      "licenses": []
+    }
+  },
+  "title_overlays": [
+    {
+      "_comment": "Overlays stack on top of department base. Match is case-insensitive substring against job title. Order doesn't matter - overlays are additive and the engine unions the results.",
+      "match": "Accounts Payable",
+      "departments": ["Finance"],
+      "entra_groups": ["SG-Finance-AP"],
+      "okta_groups": ["APP-NetSuite-APClerk"],
+      "licenses": []
+    },
+    {
+      "match": "Accounts Receivable",
+      "departments": ["Finance"],
+      "entra_groups": ["SG-Finance-AP"],
+      "okta_groups": [],
+      "licenses": []
+    },
+    {
+      "match": "Accountant",
+      "departments": ["Finance"],
+      "entra_groups": ["SG-Finance-GL"],
+      "okta_groups": ["APP-NetSuite-GLPost"],
+      "licenses": []
+    },
+    {
+      "match": "Controller",
+      "departments": ["Finance"],
+      "entra_groups": ["SG-Finance-GL"],
+      "okta_groups": ["APP-NetSuite-GLApprove", "APP-NetSuite-APApprover"],
+      "licenses": ["SPE_E5"]
+    },
+    {
+      "match": "Payroll",
+      "departments": ["Finance", "Human Resources"],
+      "entra_groups": ["SG-Payroll"],
+      "okta_groups": ["APP-ADP-PayrollEdit"],
+      "licenses": []
+    },
+    {
+      "match": "Help Desk",
+      "departments": ["Information Technology"],
+      "entra_groups": ["SG-IT-Helpdesk"],
+      "okta_groups": ["APP-Okta-HelpdeskAdmin"],
+      "licenses": []
+    },
+    {
+      "match": "Systems Administrator",
+      "departments": ["Information Technology"],
+      "entra_groups": ["SG-IT-Helpdesk"],
+      "okta_groups": ["APP-Jira-Admins"],
+      "licenses": ["SPE_E5"]
+    },
+    {
+      "match": "IAM Analyst",
+      "departments": ["Information Technology"],
+      "entra_groups": ["SG-IT-Helpdesk"],
+      "okta_groups": ["APP-Okta-HelpdeskAdmin"],
+      "licenses": ["SPE_E5"]
+    },
+    {
+      "match": "Security",
+      "departments": ["Information Technology"],
+      "entra_groups": [],
+      "okta_groups": [],
+      "licenses": ["SPE_E5"]
+    },
+    {
+      "match": "Site Reliability",
+      "departments": ["Engineering"],
+      "entra_groups": ["SG-VPN-Users"],
+      "okta_groups": ["APP-GitHub-ProdDeploy"],
+      "licenses": []
+    },
+    {
+      "match": "Staff Software Engineer",
+      "departments": ["Engineering"],
+      "entra_groups": [],
+      "okta_groups": ["APP-GitHub-ProdDeploy"],
+      "licenses": []
+    },
+    {
+      "match": "Supervisor",
+      "departments": ["Operations"],
+      "entra_groups": [],
+      "okta_groups": ["APP-WMS-Supervisors"],
+      "licenses": []
+    },
+    {
+      "match": "Dispatch",
+      "departments": ["Operations"],
+      "entra_groups": [],
+      "okta_groups": ["APP-TMS-Dispatch"],
+      "licenses": []
+    },
+    {
+      "match": "VP",
+      "departments": null,
+      "entra_groups": [],
+      "okta_groups": ["APP-Concur-ExpenseApprovers"],
+      "licenses": ["SPE_E5"]
+    },
+    {
+      "match": "Director",
+      "departments": null,
+      "entra_groups": [],
+      "okta_groups": ["APP-Concur-ExpenseApprovers"],
+      "licenses": []
+    },
+    {
+      "match": "Manager",
+      "departments": null,
+      "entra_groups": [],
+      "okta_groups": ["APP-Concur-ExpenseApprovers"],
+      "licenses": []
+    },
+    {
+      "match": "Chief Executive Officer",
+      "departments": null,
+      "entra_groups": [],
+      "okta_groups": ["APP-Concur-ExpenseApprovers", "APP-Tableau-Viewers"],
+      "licenses": ["SPE_E5"]
+    }
+  ],
+  "deliberately_not_in_this_file": {
+    "_comment": "Privileged roles (Global Admin, Okta Super Admin, NetSuite Admin, prod deploy for non-SRE staff) are intentionally absent. Standing privilege is never birthright - it goes through the PIM/JIT request path (see privileged-access-jit repo). If someone asks the JML engine to grant an admin role, the answer is no by design."
+  }
+}

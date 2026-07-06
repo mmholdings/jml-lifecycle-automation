@@ -1,0 +1,33 @@
+{
+  "_comment": "Copy to config.json and fill in your own lab tenant values. config.json is gitignored - never commit real tenant IDs, client IDs, org URLs, or cert paths with real material. Secrets (PFX password, Okta token) come from environment variables only, never from this file.",
+  "entra": {
+    "tenant_id": "YOUR-TENANT-GUID-HERE",
+    "client_id": "YOUR-APP-REGISTRATION-CLIENT-ID",
+    "graph_base_url": "https://graph.microsoft.com/v1.0",
+    "token_endpoint": "https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token",
+    "auth": {
+      "method": "certificate",
+      "pfx_path": "./certs/jml-graph-client.pfx",
+      "pfx_password_env_var": "JML_PFX_PASSWORD",
+      "_comment": "Client-secret auth is deliberately not implemented. See docs/CERT-AUTH-DEEP-DIVE.md for why, and for how the JWT client assertion is built."
+    },
+    "upn_domain": "YOURTENANT.onmicrosoft.com",
+    "usage_location": "US"
+  },
+  "okta": {
+    "org_url": "https://dev-00000000.okta.com",
+    "api_token_env_var": "OKTA_API_TOKEN",
+    "_comment": "SSWS API token from Okta Developer Edition (Security > API > Tokens). Production note: I'd use an OAuth 2.0 service app with private_key_jwt and scoped grants instead - SSWS tokens inherit the full rights of the admin who minted them."
+  },
+  "engine": {
+    "role_mapping_path": "./role-mapping.json",
+    "log_dir": "./logs",
+    "output_dir": "./out",
+    "mock_state_path": "./data/mock_directory_state.json",
+    "hr_feed_id_attribute": "employeeId",
+    "initial_password_length": 24,
+    "leaver_group_scope": "managed_prefixes_only",
+    "notification_mode": "file",
+    "_comment_notification": "notification_mode 'file' writes manager notifications to out/notifications/ as markdown. Set to 'graph_sendmail' only if your app registration has Mail.Send and you accept that scope (I left it off by default - Mail.Send app permission is tenant-wide and overkill for a lab)."
+  }
+}
